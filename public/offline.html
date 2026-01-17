@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard - Offline</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        body {
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 50%, #16212c 100%);
+            display: flex;
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+            color: #ffffff;
+            padding: 20px;
+        }
+    
+        .offline-container {
+            width: 100%;
+            max-width: 500px;
+            padding: 50px 40px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-radius: 28px;
+            animation: slideIn 0.6s ease-out;
+            box-shadow: 0 0 60px rgba(0, 212, 255, 0.1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .icon {
+            font-size: 4em;
+            margin-bottom: 24px;
+            animation: float 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .offline-title {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ff6b35, #ff8a50);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .message {
+            font-size: 1.1em;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .status {
+            font-size: 0.95em;
+            color: rgba(255, 255, 255, 0.4);
+            padding-top: 24px;
+            border-top: 1px solid rgba(0, 212, 255, 0.1);
+            margin-top: 24px;
+        }
+
+        .retry-btn {
+            margin-top: 30px;
+            padding: 12px 32px;
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .retry-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .retry-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 480px) {
+            .offline-container {
+                padding: 40px 24px;
+            }
+
+            .icon {
+                font-size: 3em;
+            }
+
+            .offline-title {
+                font-size: 1.8em;
+            }
+
+            .message {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-container">
+        <div class="icon">🌐</div>
+        <h1 class="offline-title">You're Offline</h1>
+        <p class="message">Please check your internet connection to view the weather.</p>
+        <button class="retry-btn" onclick="location.reload();">Retry Connection</button>
+        <p class="status">Your app will load once you're back online.</p>
+    </div>
+</body>
+</html>
